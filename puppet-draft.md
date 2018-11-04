@@ -45,5 +45,42 @@ node default {
     ]
   }
 }
+```
+
+2
+
+```puppet
+node default {
+
+  $nameservers = ['223.5.5.5', '223.6.6.6']
+
+  # 修改 DNS
+  # https://puppet.com/docs/puppet/5.5/quick_start_dns.html
+  file { '/etc/resolv.conf':
+    ensure  => file,
+    owner   => 'root',
+    group   => 'root',
+    mode    => '0644',
+    content => template('resolver/resolv.conf.erb'),
+  }
+
+  # Purge current sudo config
+  # https://github.com/saz/puppet-sudo
+  class { 'sudo': }
+
+  # 给 web 用户添加 sudo 权限
+  sudo::conf { 'web':
+    content => 'web ALL=(ALL) NOPASSWD: ALL'
+  }
+
+  # 实例化类，在类中给 admin 组添加 sudo 权限
+  class { 'privileges': }
+
+  # 给 web 用户添加 sudo 权限
+  sudo::conf { 'jargyle':
+    priority => 60,
+    content => 'jargyle ALL=(ALL) NOPASSWD: ALL'
+  }
+}
 
 ```
