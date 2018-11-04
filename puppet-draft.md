@@ -1,4 +1,4 @@
-```
+```puppet
 node default {
 
   # augeas { "sshd_config":
