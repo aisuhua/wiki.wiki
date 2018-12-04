@@ -1,5 +1,3 @@
-## 文章
-
 ### 架构师之路
 
 - [架构师之路16年精选50篇](https://mp.weixin.qq.com/s?__biz=MjM5ODYxMDA5OQ==&mid=2651959886&idx=1&sn=03e45a5014053607eff5e55ed2c660d7)
